@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Legacy to AI Agent — In Almost One Step</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/theme/black.css">
+    <style>
+        :root {
+            --adeo-green: #78be20;
+            --adeo-dark: #1a1a2e;
+            --adeo-blue: #4361ee;
+            --adeo-red: #e63946;
+            --adeo-light: #f1faee;
+            --adeo-grey: #a8dadc;
+        }
+
+        .reveal {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: var(--adeo-light);
+        }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal .slides section {
+            padding: 40px 60px;
+        }
+
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: var(--adeo-light);
+            font-weight: 700;
+            text-transform: none;
+            letter-spacing: -0.02em;
+        }
+
+        .reveal h1 {
+            font-size: 2.4em;
+        }
+
+        .reveal h2 {
+            font-size: 1.8em;
+            margin-bottom: 0.6em;
+        }
+
+        .reveal h3 {
+            font-size: 1.2em;
+            color: var(--adeo-green);
+            margin-bottom: 0.4em;
+        }
+
+        .reveal p, .reveal li {
+            font-size: 0.82em;
+            line-height: 1.6;
+        }
+
+        .reveal ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .reveal ul li::before {
+            content: "→ ";
+            color: var(--adeo-green);
+            font-weight: bold;
+        }
+
+        .reveal .subtitle {
+            color: var(--adeo-grey);
+            font-size: 0.65em;
+            margin-top: 0.5em;
+        }
+
+        /* Big number hook */
+        .big-number {
+            font-size: 4em;
+            font-weight: 900;
+            color: var(--adeo-red);
+            text-align: center;
+            margin: 0.3em 0;
+        }
+
+        .big-number-label {
+            font-size: 0.7em;
+            color: var(--adeo-grey);
+            text-align: center;
+        }
+
+        /* Golden message */
+        .golden-message {
+            font-size: 1.6em;
+            font-weight: 700;
+            color: var(--adeo-green);
+            text-align: center;
+            line-height: 1.4;
+            padding: 0.5em;
+            border-left: 4px solid var(--adeo-green);
+            margin: 0.5em 0;
+        }
+
+        /* Tables */
+        .reveal table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.6em;
+            margin: 0.5em 0;
+        }
+
+        .reveal table th {
+            background: var(--adeo-blue);
+            color: white;
+            padding: 10px 14px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .reveal table td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            vertical-align: top;
+        }
+
+        .reveal table tr:nth-child(even) td {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Strategy cards */
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 14px;
+            margin-top: 0.5em;
+        }
+
+        .strategy-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 14px;
+            border-top: 3px solid var(--adeo-blue);
+        }
+
+        .strategy-card.ai {
+            border-top-color: var(--adeo-green);
+        }
+
+        .strategy-card.algo {
+            border-top-color: var(--adeo-blue);
+        }
+
+        .strategy-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 0.62em;
+            color: var(--adeo-light);
+            line-height: 1.2;
+        }
+
+        .strategy-card p {
+            font-size: 0.5em;
+            color: var(--adeo-grey);
+            margin: 4px 0;
+            line-height: 1.3;
+        }
+
+        /* Flow diagram */
+        .flow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 1em 0;
+            flex-wrap: wrap;
+        }
+
+        .flow-box {
+            background: rgba(67, 97, 238, 0.2);
+            border: 1px solid var(--adeo-blue);
+            border-radius: 8px;
+            padding: 12px 18px;
+            font-size: 0.6em;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            color: var(--adeo-green);
+            font-size: 1.2em;
+        }
+
+        /* KPI cards */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 0.5em;
+        }
+
+        .kpi-card {
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .kpi-card .label {
+            font-size: 0.6em;
+            color: var(--adeo-grey);
+            margin-bottom: 10px;
+        }
+
+        .kpi-card .before-after {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .kpi-card .before {
+            font-size: 1.4em;
+            color: var(--adeo-red);
+            font-weight: 700;
+        }
+
+        .kpi-card .arrow {
+            color: var(--adeo-green);
+            font-size: 1.2em;
+        }
+
+        .kpi-card .after {
+            font-size: 1.4em;
+            color: var(--adeo-green);
+            font-weight: 700;
+        }
+
+        /* Honest list */
+        .honest-list li::before {
+            content: "⚠ ";
+            color: var(--adeo-red);
+        }
+
+        /* Steps */
+        .reveal ol.steps {
+            counter-reset: step;
+            list-style: none !important;
+            padding: 0;
+        }
+
+        .reveal ol.steps li {
+            counter-increment: step;
+            margin: 0.6em 0;
+            font-size: 0.9em;
+            list-style: none !important;
+        }
+
+        .reveal ol.steps li::before {
+            content: counter(step) ". ";
+            color: var(--adeo-green);
+            font-weight: 900;
+            font-size: 1.2em;
+        }
+
+        /* Acronym columns */
+        .acronym-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 0.5em;
+        }
+
+        .acronym-grid h4 {
+            color: var(--adeo-green);
+            font-size: 0.7em;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 5px;
+        }
+
+        .acronym-grid dl {
+            font-size: 0.55em;
+            margin: 0;
+        }
+
+        .acronym-grid dt {
+            font-weight: 700;
+            color: var(--adeo-light);
+            margin-top: 8px;
+        }
+
+        .acronym-grid dd {
+            color: var(--adeo-grey);
+            margin-left: 0;
+            margin-top: 2px;
+        }
+
+        /* Demo slide */
+        .demo-step {
+            background: rgba(255,255,255,0.03);
+            border-left: 3px solid var(--adeo-green);
+            padding: 12px 18px;
+            margin: 10px 0;
+            font-size: 0.65em;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .demo-step.red {
+            border-left-color: var(--adeo-red);
+        }
+
+        .demo-step.blue {
+            border-left-color: var(--adeo-blue);
+        }
+
+        .demo-step.green {
+            border-left-color: var(--adeo-green);
+        }
+
+        /* Pipeline description */
+        .pipeline-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 0.5em 0;
+        }
+
+        .pipeline-step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.6em;
+        }
+
+        .pipeline-step .num {
+            background: var(--adeo-blue);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9em;
+            flex-shrink: 0;
+        }
+
+        .pipeline-step.consensus .num {
+            background: var(--adeo-green);
+        }
+
+        .pipeline-step.noconsensus .num {
+            background: var(--adeo-red);
+        }
+
+        /* Title slide center */
+        .title-slide {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .title-slide h1 {
+            font-size: 2.2em;
+            margin-bottom: 0.2em;
+        }
+
+        /* Contact slide */
+        .contact-slide {
+            text-align: center;
+        }
+
+        /* Slide backgrounds */
+        .reveal .slides section[data-background-color] {
+            color: var(--adeo-light);
+        }
+
+        /* Progress bar */
+        .reveal .progress {
+            color: var(--adeo-green);
+        }
+
+        /* Fragment animations */
+        .reveal .fragment.fade-up {
+            transform: translateY(20px);
+        }
+
+        /* Supply chain journey */
+        .journey {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 0;
+            margin: 1.2em 0 0.5em;
+        }
+
+        .journey-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .journey-node {
+            background: rgba(67,97,238,0.2);
+            border: 2px solid var(--adeo-blue);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 0.58em;
+            font-weight: 600;
+            text-align: center;
+            min-width: 110px;
+            line-height: 1.3;
+        }
+
+        .journey-node.focus {
+            background: rgba(120,190,32,0.2);
+            border-color: var(--adeo-green);
+            color: var(--adeo-green);
+        }
+
+        .journey-error {
+            margin-top: 10px;
+            font-size: 0.48em;
+            color: var(--adeo-red);
+            text-align: center;
+            max-width: 110px;
+            line-height: 1.3;
+        }
+
+        .journey-arrow {
+            color: var(--adeo-grey);
+            font-size: 1.4em;
+            margin: 0 4px;
+            padding-top: 16px;
+            flex-shrink: 0;
+        }
+
+        .journey-focus-label {
+            margin-top: 12px;
+            font-size: 0.55em;
+            color: var(--adeo-green);
+            font-weight: 700;
+            text-align: center;
+            border-top: 2px solid var(--adeo-green);
+            padding-top: 6px;
+        }
+
+        /* BMAD lifecycle diamonds */
+        .bmad-lifecycle {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 4px;
+            margin: 0.8em 0 0.5em;
+        }
+
+        .bmad-phase {
+            display: grid;
+            grid-template-rows: 80px 110px 28px 80px;
+            row-gap: 6px;
+            justify-items: center;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .bmad-agents-top,
+        .bmad-agents-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+        }
+
+        .bmad-agents-bottom {
+            justify-content: flex-start;
+        }
+
+        .bmad-agent-tag {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 14px;
+            padding: 3px 8px;
+            font-size: 0.38em;
+            text-align: center;
+            line-height: 1.2;
+            color: var(--adeo-light);
+            min-width: 95px;
+            max-width: 110px;
+        }
+
+        .bmad-diamond-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .bmad-diamond {
+            width: 78px;
+            height: 78px;
+            transform: rotate(45deg);
+            border: 2px solid;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            justify-self: center;
+            align-self: center;
+        }
+
+        .bmad-diamond-inner {
+            transform: rotate(-45deg);
+            font-size: 0.42em;
+            text-align: center;
+            line-height: 1.3;
+            color: var(--adeo-light);
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        .bmad-phase-label {
+            font-size: 0.5em;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            text-align: center;
+            align-self: start;
+        }
+
+        /* Diamond colors per phase */
+        .bmad-phase.strategy .bmad-diamond { border-color: #2d8585; background: rgba(45,133,133,0.15); }
+        .bmad-phase.strategy .bmad-phase-label { color: #2d8585; }
+        .bmad-phase.discovery .bmad-diamond { border-color: #d97b9a; background: rgba(217,123,154,0.15); }
+        .bmad-phase.discovery .bmad-phase-label { color: #d97b9a; }
+        .bmad-phase.delivery .bmad-diamond { border-color: #9b8bc4; background: rgba(155,139,196,0.15); }
+        .bmad-phase.delivery .bmad-phase-label { color: #9b8bc4; }
+        .bmad-phase.launch .bmad-diamond { border-color: #d99757; background: rgba(217,151,87,0.15); }
+        .bmad-phase.launch .bmad-phase-label { color: #d99757; }
+        .bmad-phase.life .bmad-diamond { border-color: #6ba88a; background: rgba(107,168,138,0.15); }
+        .bmad-phase.life .bmad-phase-label { color: #6ba88a; }
+        .bmad-phase.sunset .bmad-diamond { border-color: #d94e6b; background: rgba(217,78,107,0.15); }
+        .bmad-phase.sunset .bmad-phase-label { color: #d94e6b; }
+
+        /* BMAD agents table */
+        .bmad-agents-table {
+            font-size: 0.4em;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .bmad-agents-table th {
+            background: rgba(67,97,238,0.3);
+            padding: 4px 8px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--adeo-light);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+        .bmad-agents-table td {
+            padding: 3px 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            color: var(--adeo-light);
+            line-height: 1.3;
+        }
+        .bmad-agents-table tr:nth-child(even) td {
+            background: rgba(255,255,255,0.03);
+        }
+        .bmad-agents-table .agent-name {
+            font-weight: 700;
+            color: var(--adeo-green);
+            white-space: nowrap;
+        }
+        .bmad-agents-table .agent-emoji {
+            font-size: 1.25em;
+            text-align: center;
+            width: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+
+            <!-- SLIDE 1: Title -->
+            <section class="title-slide" data-background-color="#1a1a2e">
+                <h1>From Legacy to AI Agent</h1>
+                <h2 style="color: var(--adeo-green); font-size: 1.2em; font-weight: 400;">In <em>Almost</em> One Step</h2>
+                <p class="subtitle" style="margin-top: 1.5em;">How Leroy Merlin Ukraine eliminates Supply Chain micro-errors<br>with Agentic AI</p>
+                <p style="font-size: 0.5em; color: var(--adeo-grey); margin-top: 2em;">ADEO DevSummit 2026</p>
+                <aside class="notes">
+                    Just smile. Let them read it. Take a breath. Start when ready.
+                </aside>
+            </section>
+
+            <!-- SLIDE 2: The Hook -->
+            <section data-background-color="#0d0d1a">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh; gap: 0.8em;">
+                    <p style="font-size: 1.3em; color: var(--adeo-grey); text-align: center; margin: 0;">Who here has ordered something online <br>in the last two weeks?</p>
+                    <p class="fragment" style="font-size: 1.1em; color: var(--adeo-light); text-align: center; margin: 0;">Who had a delivery problem? <br><span style="color: var(--adeo-grey); font-size: 0.7em;">ship-out delay · unnecessary calls · overpromise</span></p>
+                    <div class="fragment" style="margin-top: 0.5em;">
+                        <p class="big-number" style="margin: 0;">600</p>
+                        <p class="big-number-label">orders blocked every year — at our scale</p>
+                    </div>
+                </div>
+                <aside class="notes">
+                    SLIDE BUILDS WITH AUDIENCE:
+                    1. Show question 1. PAUSE. "Quick show of hands — who here has ordered something online in the last two weeks?" Count visually, smile.
+                    2. CLICK. Show question 2. PAUSE. "And who had a delivery issue? A ship-out delay, an unnecessary call from the carrier, an overpromise that didn't land?" Count again. "Yeah. Same here."
+                    3. CLICK. Reveal 600. "At Leroy Merlin Ukraine — 600 orders a year blocked exactly like that. Not by system failures. Not by stock. Because a customer typed 'Kiyv' instead of 'Kyiv.' Because a package was 62 by 42 by 35 — and the pickup point max is 60 on one side. One letter. Two centimeters. That's all it takes."
+                    4. THREE seconds silence.
+                </aside>
+            </section>
+
+            <!-- SLIDE 3: Context -->
+            <section>
+                <h2>The Context</h2>
+                <ul>
+                    <li class="fragment">Leroy Merlin Ukraine — DIY retail, nationwide delivery</li>
+                    <li class="fragment">Pyxis (fulfillment) + Orion (cash desk) — both decommissioning 2026</li>
+                    <li class="fragment">SAP S/4 migration → on the horizon</li>
+                    <li class="fragment">In the meanwhile: <strong style="color: var(--adeo-green);">LMUA Microservice Platform</strong> — homegrown, running everything</li>
+                    <li class="fragment"><strong>DELIVRANCE</strong> — a Supply Chain Product: create order, modify, pick, pack, ship out</li>
+                </ul>
+                <aside class="notes">
+                    "Quick context — line by line." (click each fragment as you mention it) "We're Leroy Merlin Ukraine. We're decommissioning our legacy fulfillment system Pyxis and our cash desk system Orion — both in 2026. Enterprise migration to SAP is on the horizon. In the meanwhile, we run everything on our own microservice platform. DELIVRANCE is the Supply Chain product — it handles order creation, modifications, picking, packing, ship-out. It works. But it has one blind spot."
+                </aside>
+            </section>
+
+            <!-- SLIDE: Supply Chain Journey -->
+            <section>
+                <h2>Where Do These Errors Hide?</h2>
+                <h3>The journey from click to doorstep</h3>
+                <div class="journey">
+                    <div class="journey-step">
+                        <div class="journey-node">🛒<br>Customer<br>Order</div>
+                        <div class="journey-error">⚡ Incomplete / inaccurate delivery details</div>
+                    </div>
+                    <span class="journey-arrow">→</span>
+                    <div class="journey-step">
+                        <div class="journey-node">📋<br>Order<br>Processing</div>
+                        <div class="journey-error">⚡ Cart upsell impacts package dimensions</div>
+                    </div>
+                    <span class="journey-arrow">→</span>
+                    <div class="journey-step">
+                        <div class="journey-node focus">📦<br>Pick &amp;<br>Pack</div>
+                        <div class="journey-error">⚡ Order items change during fulfilment</div>
+                    </div>
+                    <span class="journey-arrow">→</span>
+                    <div class="journey-step">
+                        <div class="journey-node focus">🚚<br>Carrier<br>Handoff</div>
+                        <div class="journey-error">⚡ Waybill rejected<br>by carrier</div>
+                    </div>
+                    <span class="journey-arrow">→</span>
+                    <div class="journey-step">
+                        <div class="journey-node">📍<br>Last Mile /<br>Pickup</div>
+                        <div class="journey-error">⚡ Point closed or<br>too small</div>
+                    </div>
+                    <span class="journey-arrow">→</span>
+                    <div class="journey-step">
+                        <div class="journey-node">🏠<br>Order<br>Delivered</div>
+                    </div>
+                </div>
+                <div class="fragment" style="margin-top: 1.2em; padding: 16px 24px; background: rgba(120,190,32,0.1); border-radius: 8px; border-left: 3px solid var(--adeo-green);">
+                    <p style="margin: 0; font-size: 0.8em;">Errors can enter at any step — but now we focus on those that <strong style="color: var(--adeo-green);">surface at carrier handoff</strong>, where most friction happens.</p>
+                </div>
+                <aside class="notes">
+                    "Let me show you where these errors live. The customer places an order — they enter details, choose a pickup point. The order goes through processing — maybe they add items, the cart changes. Then at Pick & Pack — this is where WE operate — items can still shift. And at Carrier Handoff we try to create the waybill. This is where the carrier says 'no, sorry.' We're fixing problems that entered the system 3 steps earlier — but only discover them now."
+                </aside>
+            </section>
+
+            <!-- SLIDE 4: Micro-Error Zoo -->
+            <section>
+                <h2>The Five Errors We Picked to Solve</h2>
+                <h3>Out of 600 — these five cover the bulk</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>What the customer did</th>
+                            <th>Carrier says</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="fragment">
+                            <td>Typed their street name — but it was renamed last month</td>
+                            <td style="color: var(--adeo-red);">"Street not recognized"</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>Lives in a brand-new "5a" building — already real, not yet in the carrier's address book</td>
+                            <td style="color: var(--adeo-red);">"Address validation failed"</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>Chose a pickup point — but their 62 cm box won't fit (max 60)</td>
+                            <td style="color: var(--adeo-red);">"Exceeds dimensions"</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>Selected a pickup point — currently full, or quietly closed last week</td>
+                            <td style="color: var(--adeo-red);">"Point unavailable"</td>
+                        </tr>
+                        <tr class="fragment">
+                            <td>Order was perfectly fine — but waybill creation hung past the limit</td>
+                            <td style="color: var(--adeo-red);">"Waybill creation timed out"</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="fragment" style="margin-top: 1.2em; padding: 16px 24px; background: rgba(120,190,32,0.1); border-radius: 8px; border-left: 3px solid var(--adeo-green);">
+                    <p style="margin: 0; font-size: 0.85em;">Five errors. Five Strategies. <strong style="color: var(--adeo-green);">One Master Agent</strong> deciding which Strategy fits each error.</p>
+                </div>
+                <aside class="notes">
+                    "We didn't try to solve all 600. We picked five error types — these five — that together cover the bulk of what blocks orders." (walk fragments) "Address didn't match — street was renamed. Building exists in real life but not yet in the carrier's book. Package too big for the chosen point. Pickup point full or closed. And the wildcard: waybill creation timed out — order was fine, but the call to the carrier just hung. Customer did nothing wrong in any of these." (final fragment) "Five errors. Five Strategies — meaning five different ways to fix them, five different agents or services doing the work, and five different rules about who signs off. ONE Master Agent on top, deciding which Strategy fits each incoming error. I'll unpack what a Strategy is in a few slides."
+                </aside>
+            </section>
+
+            <!-- SLIDE 5: Why Algorithms Fail -->
+            <section>
+                <h2>Why Traditional Automation Can't Fix This</h2>
+                <ul>
+                    <li class="fragment">Rule-based systems need <strong>exact</strong> conditions — these errors are fuzzy</li>
+                    <li class="fragment">Order data evolves between checkout and delivery</li>
+                    <li class="fragment">Package fit needs <strong>spatial reasoning</strong> — orientations vs locker constraints</li>
+                    <li class="fragment">Pickup point fallback needs context: proximity, client habits</li>
+                </ul>
+                <div class="fragment" style="margin-top: 1.2em; padding: 20px; background: rgba(230,57,70,0.1); border-radius: 8px; border-left: 3px solid var(--adeo-red);">
+                    <p style="font-size: 0.85em; margin: 0; color: var(--adeo-light);">These aren't bugs. They're <strong>human imprecision</strong> meeting <strong>evolving reality</strong>.</p>
+                </div>
+                <aside class="notes">
+                    "We tried rule-based approaches for two years. The problem: you can't write an 'if' statement for a moving target. A street gets renamed between checkout and delivery. A pickup point closes. The customer's info was correct when they entered it — but by the time we create the waybill, reality moved. You need something that REASONS like a human. That's where AI comes in."
+                </aside>
+            </section>
+
+            <!-- SLIDE 6: Acronyms -->
+            <section>
+                <h2>The Stack</h2>
+                <h3>yes, there will be acronyms</h3>
+                <div class="acronym-grid">
+                    <div>
+                        <h4>Supply Chain / Logistics</h4>
+                        <dl>
+                            <dt>OMS</dt><dd>Order Management System</dd>
+                            <dt>MTR</dt><dd>Manual Touch Rate (Exception Rate)</dd>
+                            <dt>NP</dt><dd>Nova Poshta — our carrier partner</dd>
+                            <dt>TTN</dt><dd>Carrier Waybill (transport document)</dd>
+                        </dl>
+                    </div>
+                    <div>
+                        <h4>AI / Engineering</h4>
+                        <dl>
+                            <dt>Agentic AI</dt><dd>AI that reasons, decides, and acts autonomously</dd>
+                            <dt>PII</dt><dd>Personally Identifiable Information</dd>
+                            <dt>ESB</dt><dd>Enterprise Service Bus (async messaging)</dd>
+                            <dt style="color: var(--adeo-light); margin-top: 14px;">BMAD</dt><dd style="color: var(--adeo-light);"><strong>B</strong>reakthrough <strong>M</strong>ethod of <strong>A</strong>gile AI-<strong>D</strong>riven Development — and our secret weapon</dd>
+                        </dl>
+                    </div>
+                </div>
+                <aside class="notes">
+                    "Quick acronym glossary — because I'm going to use these freely from now on. On the left: logistics world. On the right: tech world. The whole point of this talk is where these two columns meet." (small smile)
+                </aside>
+            </section>
+
+            <!-- SLIDE: Vibecoding Meme -->
+            <section>
+                <h2>Vibecoding is cool, but...</h2>
+                <div style="display: flex; justify-content: center; align-items: center; margin: 0.5em 0;">
+                    <img src="vibecoding-meme.png" alt="EXIST! meme" style="max-height: 45vh; border-radius: 8px;">
+                </div>
+                <p style="font-size: 0.8em; text-align: center; color: var(--adeo-light); margin-top: 0.5em;">How does it translate to our <strong style="color: var(--adeo-green);">environment</strong>?</p>
+                <aside class="notes">
+                    "So yes — vibecoding is amazing. You talk to AI, things appear. But how do we take this energy and make it work in a corporate environment? With compliance, with architects, with production systems serving real customers? That's where a framework helps."
+                </aside>
+            </section>
+
+            <!-- SLIDE 7a: BMAD Lifecycle -->
+            <section>
+                <h2>The Right Agent at the Right Time</h2>
+                <h3>BMADEO — a product lifecycle, with a specialised AI agent for every phase</h3>
+                <div class="bmad-lifecycle">
+                    <div class="bmad-phase strategy">
+                        <div class="bmad-agents-top"></div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Frame<br>Focus</div></div>
+                        <div class="bmad-phase-label">Strategy</div>
+                        <div class="bmad-agents-bottom">
+                            <div class="bmad-agent-tag">MU/TH/UR<br><span style="color:var(--adeo-grey);">Strategist</span></div>
+                            <div class="bmad-agent-tag">CENTRAL<br><span style="color:var(--adeo-grey);">AI PM</span></div>
+                        </div>
+                    </div>
+                    <div class="bmad-phase discovery">
+                        <div class="bmad-agents-top">
+                            <div class="bmad-agent-tag">K.I.T.T<br><span style="color:var(--adeo-grey);">Product Mgr</span></div>
+                            <div class="bmad-agent-tag">SALLY<br><span style="color:var(--adeo-grey);">UX Designer</span></div>
+                        </div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Observe<br>Define</div></div>
+                        <div class="bmad-phase-label">Discovery</div>
+                        <div class="bmad-agents-bottom"></div>
+                    </div>
+                    <div class="bmad-phase delivery">
+                        <div class="bmad-agents-top"></div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Build<br>Demo</div></div>
+                        <div class="bmad-phase-label">Delivery</div>
+                        <div class="bmad-agents-bottom">
+                            <div class="bmad-agent-tag">EUCLID<br><span style="color:var(--adeo-grey);">Delivery Mgr</span></div>
+                            <div class="bmad-agent-tag">AVA<br><span style="color:var(--adeo-grey);">Tech Lead</span></div>
+                        </div>
+                    </div>
+                    <div class="bmad-phase launch">
+                        <div class="bmad-agents-top">
+                            <div class="bmad-agent-tag">SHYRKA<br><span style="color:var(--adeo-grey);">Growth PM</span></div>
+                            <div class="bmad-agent-tag">RACHEL<br><span style="color:var(--adeo-grey);">Pricing Mgr</span></div>
+                        </div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Deliver<br>Promote</div></div>
+                        <div class="bmad-phase-label">Launch</div>
+                        <div class="bmad-agents-bottom"></div>
+                    </div>
+                    <div class="bmad-phase life">
+                        <div class="bmad-agents-top"></div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Measure<br>Adapt</div></div>
+                        <div class="bmad-phase-label">Product Life</div>
+                        <div class="bmad-agents-bottom">
+                            <div class="bmad-agent-tag">TABERNACLE<br><span style="color:var(--adeo-grey);">Data PM</span></div>
+                            <div class="bmad-agent-tag">LISA<br><span style="color:var(--adeo-grey);">CSM</span></div>
+                        </div>
+                    </div>
+                    <div class="bmad-phase sunset">
+                        <div class="bmad-agents-top">
+                            <div class="bmad-agent-tag">MU/TH/UR<br><span style="color:var(--adeo-grey);">Strategist</span></div>
+                        </div>
+                        <div class="bmad-diamond"><div class="bmad-diamond-inner">Review<br>Retire</div></div>
+                        <div class="bmad-phase-label">Sunset</div>
+                        <div class="bmad-agents-bottom"></div>
+                    </div>
+                </div>
+                <p style="font-size: 0.7em; color: var(--adeo-grey); text-align: center; margin-top: 0.8em; font-style: italic;">BMAD = <strong style="color: var(--adeo-light);">B</strong>reakthrough <strong style="color: var(--adeo-light);">M</strong>ethod of <strong style="color: var(--adeo-light);">A</strong>gile AI-<strong style="color: var(--adeo-light);">D</strong>riven Development &nbsp;·&nbsp; BMADEO = the ADEO flavour</p>
+                <aside class="notes">
+                    "So how do we channel vibecoding into something a corporate team can ship? BMAD. Breakthrough Method of Agile AI-Driven Development. The ADEO version — BMADEO — maps an AI agent to every phase of the product lifecycle. Strategy. Discovery. Delivery. Launch. Product Life. Sunset. Each phase has named agents with specific skills. Not generic prompts — characters with roles. K.I.T.T does product management. Sally does UX. Euclid runs delivery. You don't think 'I'll ask the AI' — you think 'I'll ask K.I.T.T to draft this PRD, then have Ava review the architecture.' That's the shift."
+                </aside>
+            </section>
+
+            <!-- SLIDE 7b: BMADEO Specialised Agents -->
+            <section>
+                <h2>BMADEO Specialised Agents</h2>
+                <h3>The roster — you don't need them all, pick what fits</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 0.5em;">
+                    <table class="bmad-agents-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th></th>
+                                <th>Role</th>
+                                <th>Skills</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="agent-name">Euclid</td><td class="agent-emoji">📋</td><td>Delivery Manager</td><td>JIRA, roadmap, delivery</td></tr>
+                            <tr><td class="agent-name">Ava</td><td class="agent-emoji">🛡️</td><td>Technical Lead</td><td>Global Ready, standards, architecture</td></tr>
+                            <tr><td class="agent-name">K.I.T.T</td><td class="agent-emoji">📘</td><td>Product Manager</td><td>PRD, stakeholders, interviews</td></tr>
+                            <tr><td class="agent-name">MU/TH/UR</td><td class="agent-emoji">🧬</td><td>Product Strategist</td><td>Vision, OKRs, GTM</td></tr>
+                            <tr><td class="agent-name">Tabernacle</td><td class="agent-emoji">📊</td><td>Data Product Mgr</td><td>Analytics, A/B, KPIs</td></tr>
+                            <tr><td class="agent-name">Shyrka</td><td class="agent-emoji">🚀</td><td>Growth PM</td><td>Growth loops, activation</td></tr>
+                        </tbody>
+                    </table>
+                    <table class="bmad-agents-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th></th>
+                                <th>Role</th>
+                                <th>Skills</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td class="agent-name">L7</td><td class="agent-emoji">🏛️</td><td>Platform PM</td><td>API design, DX, ecosystem</td></tr>
+                            <tr><td class="agent-name">Central</td><td class="agent-emoji">🧠</td><td>AI Product Mgr</td><td>AI/ML design, evaluation, AI UX</td></tr>
+                            <tr><td class="agent-name">Lisa</td><td class="agent-emoji">💛</td><td>Customer Success PM</td><td>Churn, expansion, journey</td></tr>
+                            <tr><td class="agent-name">Zed</td><td class="agent-emoji">⚖️</td><td>Compliance PM</td><td>Regulatory, privacy, security</td></tr>
+                            <tr><td class="agent-name">Rachel</td><td class="agent-emoji">💰</td><td>Pricing PM</td><td>Pricing, packaging, monetization</td></tr>
+                            <tr><td class="agent-name">Sally</td><td class="agent-emoji">🎨</td><td>UX Designer</td><td>Research, UI patterns, experience</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p style="font-size: 0.55em; color: var(--adeo-grey); text-align: center; margin-top: 1em; font-style: italic;">For Delivrance we used a subset — K.I.T.T (PRD), Sally (operator UX), Euclid (delivery), Ava (architecture).</p>
+                <aside class="notes">
+                    "Don't read this. Glance at it. Twelve specialised agents — each with a name, a role, and concrete skills. For Delivrance we used a subset: K.I.T.T to draft the product brief, Sally to think through the operator UX, Euclid to structure the JIRA delivery, Ava to pressure-test the architecture against ADEO standards. You pick the agents that match the work in front of you. The point isn't the roster — the point is that the AI takes on a ROLE, with a name and skills, not a generic 'help me with this'."
+                </aside>
+            </section>
+
+            <!-- SLIDE 7c: BMAD Results -->
+            <section>
+                <h2>What BMAD Gave Us — In One Working Day</h2>
+                <ul>
+                    <li class="fragment"><strong style="color: var(--adeo-green);">13</strong> implementation tasks scoped</li>
+                    <li class="fragment"><strong style="color: var(--adeo-green);">12</strong> acceptance criteria written</li>
+                    <li class="fragment"><strong style="color: var(--adeo-green);">30</strong> edge cases surfaced — <em>before</em> writing any code</li>
+                    <li class="fragment">Architect resolved the critical findings <strong>with AI</strong> — not in a 2-hour meeting</li>
+                </ul>
+                <aside class="notes">
+                    "What that gave us in one working day. Thirteen implementation tasks — scoped, ordered. Twelve acceptance criteria — written, reviewable. Thirty edge cases — surfaced BEFORE writing any code. Six of those were genuinely critical — production bugs we would have shipped. And our architect resolved the critical findings WITH the AI agents, not in a 2-hour meeting. That's the ROI: not faster code — faster THINKING."
+                </aside>
+            </section>
+
+            <!-- SLIDE 8: Prototype -->
+            <section>
+                <h2>Prove It Before You Build It</h2>
+                <ul>
+                    <li>Clickable prototype built in one afternoon (Vercel v0)</li>
+                    <li>Showed it to supply chain operators: "Is this how you operate?"</li>
+                    <li class="fragment" style="color: var(--adeo-green); font-weight: 700; font-size: 1em;">Answer: "Yes. Build it."</li>
+                </ul>
+                <div class="fragment" style="margin-top: 1em;">
+                    <h3>What it killed:</h3>
+                    <ul>
+                        <li class="fragment">❌ "Show fix button on every error" — operators: <em>"don't show a button that does nothing"</em></li>
+                        <li class="fragment">❌ "Everything needs approval" — <em>"let it do its thing"</em></li>
+                        <li class="fragment">❌ "Same UI for all error types" — unknown errors need different action items</li>
+                    </ul>
+                </div>
+                <aside class="notes">
+                    "Before touching our .NET production codebase, we asked: does the OPERATOR experience even make sense? We built a clickable prototype in one afternoon using Vercel v0. We showed it to our supply chain operators — the people who actually deal with these micro-errors 50 times a day — and asked: 'Is this how you operate?' They said yes. It also killed 3 of our assumptions — for example, operators said: 'if you don't know how to fix an error, don't show me a button that does nothing.' Fair point."
+                </aside>
+            </section>
+
+            <!-- SLIDE 9: Architecture -->
+            <section>
+                <h2>How It Works</h2>
+                <h3>One agent. Many strategies.</h3>
+                <div class="flow" style="margin: 1.2em 0;">
+                    <div class="flow-box" style="border-color: var(--adeo-red);">Carrier Error</div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box" style="border-color: var(--adeo-green);">Master Agent<br><small>listens to every error</small></div>
+                    <span class="flow-arrow">→</span>
+                    <div class="flow-box" style="border-color: var(--adeo-blue);">Picks a Strategy</div>
+                </div>
+                <div class="fragment" style="margin-top: 1.2em;">
+                    <p style="font-size: 0.85em; text-align: center; color: var(--adeo-grey); margin-bottom: 0.6em;">A <strong style="color: var(--adeo-green);">Strategy</strong> = three answers</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                        <div style="background: rgba(120,190,32,0.1); padding: 16px; border-radius: 8px; font-size: 0.65em; text-align: center; border-top: 3px solid var(--adeo-green);">
+                            <strong style="color: var(--adeo-green); display: block; margin-bottom: 6px;">1. How to fix</strong>
+                            LLM, algorithm, lookup, or nothing
+                        </div>
+                        <div style="background: rgba(67,97,238,0.1); padding: 16px; border-radius: 8px; font-size: 0.65em; text-align: center; border-top: 3px solid var(--adeo-blue);">
+                            <strong style="color: var(--adeo-blue); display: block; margin-bottom: 6px;">2. By whom</strong>
+                            Which agent or service executes
+                        </div>
+                        <div style="background: rgba(230,57,70,0.1); padding: 16px; border-radius: 8px; font-size: 0.65em; text-align: center; border-top: 3px solid var(--adeo-red);">
+                            <strong style="color: var(--adeo-red); display: block; margin-bottom: 6px;">3. Who signs off</strong>
+                            Auto-apply or human approval
+                        </div>
+                    </div>
+                </div>
+                <aside class="notes">
+                    "The core idea. We have ONE Master Agent that listens to EVERY incoming carrier error — every single one. Its job isn't to fix anything itself. Its job is to pick a Strategy." (click fragment) "A Strategy is just three answers: HOW do we fix this — LLM, algorithm, simple lookup, or honestly nothing. BY WHOM — which agent or service actually does the work. And WHO SIGNS OFF — can we auto-apply this, or does a human need to approve? That's the whole architecture. Everything you see next is just different combinations of these three answers."
+                </aside>
+            </section>
+
+            <!-- SLIDE 10: n8n Pipeline -->
+            <section>
+                <h2>Strategy in Action: Address Correction</h2>
+                <h3>How · By whom · Sign-off</h3>
+                <img src="n8n-pipeline.jpg" alt="n8n dual-agent address correction pipeline" style="width: 100%; max-height: 50vh; object-fit: contain; margin: 0.3em 0; border-radius: 8px;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 0.6em; font-size: 0.6em;">
+                    <div style="padding: 8px 12px; background: rgba(120,190,32,0.1); border-left: 3px solid var(--adeo-green); border-radius: 4px;"><strong>How:</strong> Dual-agent LLM consensus</div>
+                    <div style="padding: 8px 12px; background: rgba(67,97,238,0.1); border-left: 3px solid var(--adeo-blue); border-radius: 4px;"><strong>By whom:</strong> Two LLMs peer-review each other</div>
+                    <div style="padding: 8px 12px; background: rgba(230,57,70,0.1); border-left: 3px solid var(--adeo-red); border-radius: 4px;"><strong>Sign-off:</strong> Auto-apply if consensus, audit later</div>
+                </div>
+                <aside class="notes">
+                    "Concrete example. The Master Agent sees an address error. It picks this Strategy. HOW — dual-agent LLM consensus. BY WHOM — two independent LLMs each propose a fix. If they agree — that's our consensus. SIGN-OFF — auto-apply, no human in the loop, but we still create an audit task and enrich our Golden Address record so the SAME typo never blocks an order again. If the agents disagree? We escalate. The Strategy itself describes the escalation."
+                </aside>
+            </section>
+
+            <!-- SLIDE 11: 4 Strategies -->
+            <section>
+                <h2>Four Strategies, Same Pattern</h2>
+                <h3>The Master Agent picks one per error</h3>
+                <div class="strategy-grid">
+                    <div class="strategy-card ai">
+                        <h4>🤖 Address Fix</h4>
+                        <p><strong>How:</strong> LLM (dual-agent consensus)</p>
+                        <p><strong>By whom:</strong> Address Agent</p>
+                        <p style="color: var(--adeo-green);"><strong>Sign-off:</strong> Auto-apply</p>
+                    </div>
+                    <div class="strategy-card algo">
+                        <h4>📐 Package Fit Solver</h4>
+                        <p><strong>How:</strong> Algorithm — finds an orientation that fits locker / pickup constraints</p>
+                        <p><strong>By whom:</strong> Package Service</p>
+                        <p style="color: var(--adeo-green);"><strong>Sign-off:</strong> Auto-apply</p>
+                    </div>
+                    <div class="strategy-card algo">
+                        <h4>🔁 Waybill Retry</h4>
+                        <p><strong>How:</strong> Re-issue on timeout (backoff)</p>
+                        <p><strong>By whom:</strong> Waybill Service</p>
+                        <p style="color: var(--adeo-green);"><strong>Sign-off:</strong> Auto-apply</p>
+                    </div>
+                    <div class="strategy-card algo">
+                        <h4>📍 Pickup Point Swap</h4>
+                        <p><strong>How:</strong> Algorithm (proximity + habits)</p>
+                        <p><strong>By whom:</strong> Pickup Point Service</p>
+                        <p style="color: var(--adeo-red);"><strong>Sign-off:</strong> Human approves</p>
+                    </div>
+                </div>
+                <div class="fragment" style="margin-top: 1em; padding: 14px 20px; background: rgba(255,255,255,0.04); border-radius: 8px;">
+                    <p style="margin: 0; font-size: 0.75em; color: var(--adeo-grey);">Same pattern, different answers. Pickup Point needs a human because we're changing the customer's <em>destination</em> — that's not ours to decide silently.</p>
+                </div>
+                <aside class="notes">
+                    "Four Strategies we shipped. Same pattern — different answers to the three questions. Address Fix: LLM, Address Agent, auto-apply. Package Fit Solver: pure algorithm finding an orientation that fits the locker constraints, no AI needed, auto-apply. Waybill Retry: timeout on the carrier — just re-issue with backoff, auto-apply. Pickup Point Swap: still pure algorithm, but human sign-off is required — because we're changing WHERE the customer picks up. That's not a decision the system gets to make silently. Same pattern, different blanks filled in. New error type tomorrow? We just add a new Strategy."
+                </aside>
+            </section>
+
+            <!-- SLIDE: Demo Video (moved here, right after Four Strategies) -->
+            <section>
+                <h2>Live: The Fixer in Action</h2>
+                <div style="display: flex; justify-content: center; align-items: center; margin-top: 0.5em;">
+                    <iframe src="https://drive.google.com/file/d/1FWLaHzXtvH2tEmkRxOXUfzBUe4gZkhVl/preview" width="960" height="540" style="border: none; border-radius: 8px;" allow="autoplay"></iframe>
+                </div>
+                <aside class="notes">
+                    (Narrate while the video plays. Point out: Red event appears → operator clicks Apply Fixer → Blue event with the fix → Green event resolved. Mention the timing: "4 seconds vs 4 minutes manual.")
+                </aside>
+            </section>
+
+            <!-- SLIDE 13: Demo - Human Approval -->
+            <section>
+                <h2>When the Strategy Says "Ask First"</h2>
+                <h3>Pickup Point Swap — sign-off: human</h3>
+                <div class="demo-step red">
+                    🔴 <strong>Carrier error:</strong> "Pickup point unavailable (closed)"<br>
+                    <span style="color: var(--adeo-grey);">Master Agent → Strategy: Pickup Point Swap → Sign-off required</span>
+                </div>
+                <div class="demo-step blue fragment">
+                    🔵 <strong>Proposal:</strong> "Point #4821 — 800m away, open until 21:00, has capacity"<br>
+                    <span style="color: var(--adeo-grey);">Buttons: [Accept] [Reject]</span>
+                </div>
+                <div class="demo-step green fragment">
+                    🟢 <strong>Operator accepted.</strong> TTN created with new pickup point.
+                </div>
+                <div class="fragment" style="margin-top: 1em; padding: 15px; background: rgba(67,97,238,0.1); border-radius: 8px;">
+                    <p style="font-size: 0.75em; margin: 0;">🎯 The destination is changing. That's why this Strategy's sign-off is <strong>human</strong>, not auto. The AI does the work — the operator owns the decision.</p>
+                </div>
+                <aside class="notes">
+                    "Pickup Point Swap Strategy in action. Carrier rejects the order — point is closed. Master Agent picks the Strategy. The Strategy says: HOW — algorithm finds the nearest open point with capacity. BY WHOM — Pickup Point Service. SIGN-OFF — human. So the operator sees: 'here's a proposal, 800 meters away, open until 9pm.' They click Accept. The work is done. The decision stayed with the human. That's the whole point of having sign-off as a first-class concept."
+                </aside>
+            </section>
+
+            <!-- SLIDE 14: KPIs -->
+            <section>
+                <h2>The Impact</h2>
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="label">MTR — Manual Touch Rate</div>
+                        <div class="before-after">
+                            <span class="after" style="font-size: 2em;">-72%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="fragment" style="margin-top: 1.2em; padding: 16px 24px; background: rgba(120,190,32,0.15); border-radius: 8px; text-align: center;">
+                    <p style="margin: 0; font-size: 0.9em;">Remember those <strong style="color: var(--adeo-red); font-size: 1.2em;">600</strong> errors?<br>
+                    <strong style="color: var(--adeo-green); font-size: 1.4em;">~9 errors resolved</strong> — within the first week of operation.<br>
+                    <span style="font-size: 0.75em; color: var(--adeo-light);">And every agent failure is logged — so operators never burn time retrying a dead-end.</span></p>
+                </div>
+                <aside class="notes">
+                    "Manual Touch Rate — down 72%. Three-quarters of the orders that used to need a human, don't any more. And to close the loop on where we started: 600 micro-errors? ~9 resolved in the first week — early days, but the curve is the right shape. One more thing worth saying: every time the agent fails, that failure is recorded. So when an operator does pick up the case, they're not retracing the AI's dead-ends. Even a negative attempt is progress."
+                </aside>
+            </section>
+
+            <!-- SLIDE 15: Honest Moment -->
+            <section>
+                <h2>What We'd Do Differently</h2>
+                <ul class="honest-list">
+                    <li class="fragment">POC covered only address errors — similar micro-errors collectively hurt just as much. <strong>Broaden sooner.</strong></li>
+                    <li class="fragment">We planned a rigid error→strategy mapping table. <strong>Don't map — dispatch.</strong> A Master Agent reading errors live beats any table you can write.</li>
+                </ul>
+                <aside class="notes">
+                    "Two honest lessons. First: our POC was too narrow. Address errors were our biggest pain — but once we fixed those, other error types hurt almost as much collectively. Broaden the scope earlier. Second — the bigger one. We started by drawing up a rigid mapping table: this error code goes to this strategy. Halfway through planning we threw it out and built a Master Agent that reads each incoming error live and picks the Strategy on the fly. Don't map — dispatch. If you take one architectural lesson today, take that one."
+                </aside>
+            </section>
+
+            <!-- SLIDE: Not Everything Needs AI -->
+            <section data-background-color="#0d0d1a">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 70vh; text-align: center;">
+                    <p style="font-size: 2.2em; font-weight: 900; color: var(--adeo-light); line-height: 1.3; margin-bottom: 0.5em;">Not everything<br>needs AI.</p>
+                    <p class="fragment" style="font-size: 1em; color: var(--adeo-grey); max-width: 700px; line-height: 1.6;">Dual-agent consensus is great for fuzzy address problems.<br>For dimensions and pickup points? <strong style="color: var(--adeo-green);">A simple algorithm works just fine.</strong></p>
+                </div>
+                <aside class="notes">
+                    (Pause. Let it land.) "This might be the most important thing I'll say today. We started this project thinking everything needed AI. It doesn't. The address problem is genuinely fuzzy — language, typos, evolving geography — AI shines there. But for package fit? A handful of orientations checked against locker dimensions. That's a for-loop. For pickup point proximity? That's a database query with a distance function. Use AI where it earns its place. Use boring code everywhere else."
+                </aside>
+            </section>
+
+            <!-- SLIDE 16: What You Can Steal -->
+            <section>
+                <h2>The Pattern</h2>
+                <h3>For any BU, any size</h3>
+                <ol class="steps">
+                    <li><strong>Pick ONE error</strong> — the one your team complains about every Monday</li>
+                    <li><strong>Define ONE Strategy</strong> — how to fix · by whom · who signs off</li>
+                    <li><strong>Add ONE Master Agent</strong> — listening, dispatching to the right Strategy</li>
+                </ol>
+                <p class="fragment" style="font-size: 0.95em; margin-top: 1.5em; color: var(--adeo-green); font-weight: 600;">Then add the next Strategy. And the next. Iterate.</p>
+                <aside class="notes">
+                    "What you can steal from this. ONE error — the one your team groans about every Monday. ONE Strategy — answer the three questions: how, by whom, who signs off. ONE Master Agent — listening to incoming errors, picking the right Strategy. Ship it. Then the next error gets its own Strategy. Then the next. The Master Agent stays the same — only the catalogue of Strategies grows. That's the pattern. Error by error. Carrier by carrier. Market by market."
+                </aside>
+            </section>
+
+            <!-- SLIDE 17: Golden Message -->
+            <section data-background-color="#0d0d1a">
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 80vh; text-align: center; gap: 1.2em;">
+                    <p class="golden-message" style="margin: 0;">"Start small.<br>Explore patterns.<br>Test assumptions."</p>
+                </div>
+                <aside class="notes">
+                    (Deliver the three lines slowly, with weight) "Start small. Explore patterns. Test assumptions." (3 seconds silence) "Thank you."
+                </aside>
+            </section>
+
+            <!-- SLIDE 18: Contact / Q&A -->
+            <section class="contact-slide">
+                <h2>Answers.</h2>
+                <p style="font-size: 0.7em; margin-top: 2em; color: var(--adeo-grey);">
+                    Mykola Romanov<br>
+                    Product Manager — Leroy Merlin Ukraine<br>
+                    mykola.romanov@leroymerlin.ua<br>
+                    <span style="font-size: 0.85em;">linkedin.com/in/romanovmykola</span>
+                </p>
+                <aside class="notes">
+                    "I'll take one or two questions if we have time." (If nobody asks: "No? Then come find me during the break — happy to chat about implementation details.")
+                </aside>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            slideNumber: true,
+            transition: 'fade',
+            transitionSpeed: 'fast',
+            controls: true,
+            progress: true,
+            center: false,
+            width: 1280,
+            height: 720,
+            margin: 0.04,
+            // Speaker notes: press 'S' to open speaker view
+            // Overview: press 'O' to see all slides
+        });
+    </script>
+</body>
+</html>
